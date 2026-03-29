@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Finanzas Personales</title>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<style>
+table { border-collapse: collapse; width: 70%; margin-top: 20px; }
+th, td { border: 1px solid #888; padding: 8px; text-align: left; }
+th { background-color: #d1c4e9; }
+td { background-color: #f3e5f5; }
+.error { color: red; margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1>Finanzas Personales</h1>
+<div id="error" class="error"></div>
+<table>
+    <thead>
+        <tr><th>ID</th><th>Categoria</th><th>Monto</th><th>Fecha</th></tr>
+    </thead>
+    <tbody id="tabla"></tbody>
+</table>
+
+<script>
+async function cargarFinanzas() {
+    try {
+        const res = await axios.get('http://localhost:3001/finanzas');
+        const tbody = document.getElementById('tabla');
+        tbody.innerHTML = '';
+        res.data.forEach(f => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${f.id}</td><td>${f.categoria}</td><td>${f.monto}</td><td>${f.fecha}</td>`;
+            tbody.appendChild(tr);
+        });
+    } catch (err) {
+        document.getElementById('error').textContent = 'Error al cargar finanzas';
+        console.error(err);
+    }
+}
+
+cargarFinanzas();
+</script>
+</body>
+</html>
+
+

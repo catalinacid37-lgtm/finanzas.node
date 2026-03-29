@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Clientes</title>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<style>
+ul { list-style: none; padding: 0; }
+li { padding: 8px; background-color: #e1bee7; margin-bottom: 5px; border-radius: 8px; }
+.error { color: red; margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1>Clientes</h1>
+<div id="error" class="error"></div>
+<ul id="lista"></ul>
+
+<script>
+async function cargarClientes() {
+    try {
+        const res = await axios.get('http://localhost:3002/clientes');
+        const ul = document.getElementById('lista');
+        ul.innerHTML = '';
+        res.data.forEach(c => {
+            const li = document.createElement('li');
+            li.textContent = `${c.nombre} - ${c.email} - ${c.telefono}`;
+            ul.appendChild(li);
+        });
+    } catch (err) {
+        document.getElementById('error').textContent = 'Error al cargar clientes';
+        console.error(err);
+    }
+}
+
+cargarClientes();
+</script>
+</body>
+</html>
+
